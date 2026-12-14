@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GreenEnergyGenerator: 
-      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/model.yaml#/GreenEnergyGenerator"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/swagger.yaml
 info:
-  description:  |
-    A generic generator station which can generate energy from green energy
   title: GreenEnergyGenerator
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GreenEnergyGenerator
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/examples/example-normalized.jsonld"
+  description: A generic generator station which can generate energy from green energy
+  version: 0.0.3
+externalDocs:
+  description: GreenEnergyGenerator data model
+  url: https://github.com/smart-data-models/dataModel.GreenEnergy/tree/master/GreenEnergyGenerator
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGreenEnergyGeneratorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GreenEnergyGenerator
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GreenEnergyGenerator'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GreenEnergyGenerator:santander:GreenEnergy:greenEnergyGenerator:0001
+                    type: GreenEnergyGenerator
+                    description: mixed generator model ~004 with maximum power 22w
+                    generationSources:
+                    - solar
+                    - eolic
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.80356167695194
+                      - 43.46296641666926
+                    name: 'generator solar and eolic #9e46d'
+                    redistribution: false
+                    selfConsumption: true
+                    source: bike-in.com
+                    status: working
+                    maxSolarPowerGenerated: 15
+                    maxEolicPowerGenerated: 7
+                    maxHydroPowerGenerated: 0
+                    maxBiomassPowerGenerated: 0
+                    '@context':
+                    - https://smart-data-models.github.io/data-models/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GreenEnergy/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GreenEnergy:santander:GreenEnergy:greenEnergyGenerator:0001
+                    type: GreenEnergyGenerator
+                    generationSources:
+                      type: Property
+                      value:
+                      - solar
+                      - eolic
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.80356167695194
+                        - 43.46296641666926
+                    maxEolicPowerGenerated:
+                      type: Property
+                      value: 10
+                    maxSolarPowerGenerated:
+                      type: Property
+                      value: 20
+                    redistribution:
+                      type: Property
+                      value: false
+                    selfConsumption:
+                      type: Property
+                      value: true
+                    status:
+                      type: Property
+                      value: working
+                    '@context':
+                    - https://smart-data-models.github.io/data-models/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GreenEnergy/master/context.jsonld
+components:
+  schemas:
+    GreenEnergyGenerator:
+      $ref: https://smart-data-models.github.io/dataModel.GreenEnergy/GreenEnergyGenerator/model.yaml#/GreenEnergyGenerator

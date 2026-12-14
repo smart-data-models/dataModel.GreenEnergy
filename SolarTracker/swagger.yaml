@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/swagger.yaml
+info:
+  title: SolarTracker
+  description: 'Description of the data model SolarTracker '
+  version: 0.0.1
+externalDocs:
+  description: SolarTracker data model
+  url: https://github.com/smart-data-models/dataModel.GreenEnergy/tree/master/SolarTracker
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSolarTrackerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SolarTracker
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SolarTracker'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SolarTracker:PCU1-FCU1
+                    type: SolarTracker
+                    backtracking: 'off'
+                    deviceCategory: FCU
+                    owner:
+                    - urn:ngsi-ld:Device:PCU1
+                    location:
+                      type: Point
+                      coordinates:
+                      - 16.563436
+                      - 40.850453
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GreenEnergy/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SolarTracker:PCU1-FCU1-SCU1
+                    type: SolarTracker
+                    dateUpdate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2026-01-29T00:00:00.000Z'
+                    altitude:
+                      type: Property
+                      value: 436.6
+                      unitCode: MTR
+                    currentPowerConsumption:
+                      type: Property
+                      value: 0
+                      unitCode: WTT
+                    maxPowerRecorded:
+                      type: Property
+                      value: 0
+                      unitCode: WTT
+                    minPowerRecorded:
+                      type: Property
+                      value: 0
+                      unitCode: WTT
+                    backtracking:
+                      type: Property
+                      value: 'on'
+                    batteryLevel:
+                      type: Property
+                      value: 85.34
+                      unitCode: C62
+                    currentAngle:
+                      type: Property
+                      value: -31.3
+                      unitCode: DD
+                    deviceCategory:
+                      type: Property
+                      value: SCU
+                    deviceState:
+                      type: Property
+                      value: Online
+                    motorDirection:
+                      type: Property
+                      value: '-1'
+                    boardDirection:
+                      type: Property
+                      value: '1'
+                    targetAngle:
+                      type: Property
+                      value: -29.3
+                      unitCode: DD
+                    movementInterval:
+                      type: Property
+                      value: '5'
+                    panelLength:
+                      type: Property
+                      value: 0
+                      unitCode: MTR
+                    maxPowerThreshold:
+                      type: Property
+                      value: 10000
+                      unitCode: WTT
+                    maxAngleLimit:
+                      type: Property
+                      value: 55
+                      unitCode: DD
+                    minAngleLimit:
+                      type: Property
+                      value: -55
+                      unitCode: DD
+                    owner:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Device:PCU1-FCU1
+                    snowSafetyAngle:
+                      type: Property
+                      value: 40
+                      unitCode: DD
+                    windSafetyAngle:
+                      type: Property
+                      value: 5
+                      unitCode: DD
+                    restingAngle:
+                      type: Property
+                      value: -5
+                      unitCode: DD
+                    operatingMode:
+                      type: Property
+                      value: automatic
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 16.563436
+                        - 40.850453
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GreenEnergy/master/context.jsonld
 components:
   schemas:
     SolarTracker:
-      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/model.yaml#SolarTracker"
-info:
-  description: |
-    Description of the data model SolarTracker 
-  title: SolarTracker
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SolarTracker
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.GreenEnergy/SolarTracker/model.yaml#/SolarTracker

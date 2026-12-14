@@ -1,52 +1,129 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PhotovoltaicMeasurement: 
-      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/model.yaml#/PhotovoltaicMeasurement"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/swagger.yaml
 info:
-  description:  |
-    The Data Model is intended to measure the continuous power transferred by the photo-voltaic panel to an Inverter Device.
   title: PhotovoltaicMeasurement
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PhotovoltaicMeasurement
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/examples/example-normalized.jsonld"
+  description: The Data Model is intended to measure the continuous power transferred by the photo-voltaic panel to an Inverter Device.
+  version: 0.0.3
+externalDocs:
+  description: PhotovoltaicMeasurement data model
+  url: https://github.com/smart-data-models/dataModel.GreenEnergy/tree/master/PhotovoltaicMeasurement
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPhotovoltaicMeasurementEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PhotovoltaicMeasurement
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PhotovoltaicMeasurement'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/examples/example.jsonld'
+                  value:
+                  - id: PhotovoltaicMeasurement:ENERGY-IMREDD-PV-0001
+                    type: PhotovoltaicMeasurement
+                    address:
+                      addressCountry: FR
+                      addressLocality: Nice
+                      streetAddress: 61-63 Avenue Simone Veil
+                    areaServed: Nice
+                    dataProvider: https://imredd.fr/en/home/
+                    dateEnergyMeteringStarted: '2019-09-04T15:29:17.999Z'
+                    dateObserved: '2019-09-05T16:00:00.999Z'
+                    description: Photovoltaic data provided by the data logger ABB
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    name: Photovoltaic station IMREDD
+                    nominalPeakPowerGeneration: 179
+                    refPhotovoltaicDevice: urn:ngsi-ld:PhotovoltaicDevice:PV-T2-R-012
+                    seeAlso: https://us.sunpower.com/products/solar-panels
+                    temperature: 23.4
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GreenEnergy/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/examples/example-normalized.jsonld'
+                  value:
+                  - id: PhotovoltaicMeasurement:ENERGY-IMREDD-PV-0001
+                    type: PhotovoltaicMeasurement
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: FR
+                        addressLocality: Nice
+                        streetAddress: 61-63 Avenue Simone Veil
+                    areaServed:
+                      type: Property
+                      value: Nice
+                    dataProvider:
+                      type: Property
+                      value: https://imredd.fr/en/home/
+                    dateEnergyMeteringStarted:
+                      type: Property
+                      value: '2019-09-04T15:29:17.999Z'
+                    dateObserved:
+                      type: Property
+                      value: '2019-09-05T16:00:00.999Z'
+                    description:
+                      type: Property
+                      value: Photovoltaic data provided by the data logger ABB
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    name:
+                      type: Property
+                      value: Photovoltaic station IMREDD
+                    nominalPeakPowerGeneration:
+                      type: Property
+                      value: 179
+                    refPhotovoltaicDevice:
+                      type: Relationship
+                      Object: urn:ngsi-ld:PhotovoltaicDevice:PV-T2-R-012
+                    seeAlso:
+                      type: Property
+                      value: https://us.sunpower.com/products/solar-panels
+                    temperature:
+                      type: Property
+                      value: 23.4
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GreenEnergy/master/context.jsonld
+components:
+  schemas:
+    PhotovoltaicMeasurement:
+      $ref: https://smart-data-models.github.io/dataModel.GreenEnergy/PhotovoltaicMeasurement/model.yaml#/PhotovoltaicMeasurement
